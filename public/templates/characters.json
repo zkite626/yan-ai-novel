@@ -1,0 +1,99 @@
+{
+  "version": "1.0",
+  "characters": [
+    {
+      "id": "lin_chen",
+      "name": "林尘",
+      "role": "主角",
+      "archetype": "破局者",
+      "profile": "十七岁少年，倔强、克制、行动导向。",
+      "background": "出身没落分支，自幼被主族边缘化。",
+      "appearance": "黑发、瘦高、目光冷静，左腕有旧伤。",
+      "ability": "擅长近身搏杀与临场判断，学习速度极高。",
+      "want": "三年内逆袭并赢下公开对决",
+      "need": "学会在信任与控制之间平衡，而非只靠硬抗",
+      "fatalFlaw": "把脆弱等同于失败，拒绝求助",
+      "fear": "再次在众目睽睽下失去尊严",
+      "secret": "幼年时曾误伤亲友，始终背负愧疚",
+      "innerConflict": "想守住底线，却不断被现实逼向灰区",
+      "arcType": "positive",
+      "speechStyle": "短句、锐利、不拖泥带水",
+      "tags": ["成长", "复仇", "逆袭"],
+      "motivation": {
+        "drivingBelief": "人可以被压制，但不能被定义",
+        "triggerLine": "你不配站在这里"
+      },
+      "worldview": {
+        "power": "seeks",
+        "trust": "suspicious",
+        "coping": "fight"
+      },
+      "behaviorRules": [
+        "关键时刻不退缩",
+        "不做无效独白"
+      ],
+      "forbiddenActions": [
+        "不会主动伤及无辜",
+        "不会向敌人低头求饶"
+      ],
+      "plotFunctions": [
+        "驱动主线冲突",
+        "承担价值选择",
+        "触发阶段性反转"
+      ],
+      "relationships": [
+        {
+          "targetId": "mu_xue",
+          "type": "former-fiancee",
+          "status": "rival",
+          "tension": 85,
+          "trust": 5,
+          "note": "公开退婚后关系急剧恶化",
+          "sceneHook": "宗族大会对峙"
+        }
+      ]
+    },
+    {
+      "id": "mu_xue",
+      "name": "慕雪",
+      "role": "对立角色",
+      "archetype": "秩序维护者",
+      "profile": "天赋出众，理性克制，强烈维护家族秩序。",
+      "background": "出身强族嫡系，自幼接受精英训练。",
+      "appearance": "白衣、气质清冷、佩银纹长剑。",
+      "ability": "远程术法与控场能力极强。",
+      "want": "通过联姻与权力整合稳住家族优势",
+      "need": "承认规则并不天然正义",
+      "fatalFlaw": "过度相信制度优先于个体",
+      "fear": "家族失势导致所有牺牲失去意义",
+      "secret": "曾私下放过主角一次",
+      "innerConflict": "职责与个人判断长期撕扯",
+      "arcType": "flat",
+      "speechStyle": "礼貌疏离，逻辑先行",
+      "tags": ["强权", "秩序", "旧情"],
+      "motivation": {
+        "drivingBelief": "世界需要稳定，而不是情绪",
+        "triggerLine": "弱者的正义没有分量"
+      },
+      "worldview": {
+        "power": "controls",
+        "trust": "transactional",
+        "coping": "plan"
+      },
+      "behaviorRules": ["优先保全组织利益", "避免情绪化失言"],
+      "forbiddenActions": ["不会违背家族明令", "不会公开示弱"],
+      "plotFunctions": ["制造制度性阻力", "推动价值对撞"],
+      "relationships": [
+        {
+          "targetId": "lin_chen",
+          "type": "former-fiance",
+          "status": "rival",
+          "tension": 80,
+          "trust": 18,
+          "note": "理性上否定主角，情感上仍有迟疑",
+          "sceneHook": "雨夜审判台"
+        }
+      ]
+    }
+  ]
+}

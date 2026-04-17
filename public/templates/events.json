@@ -1,0 +1,22 @@
+{
+  "version": "1.0",
+  "seedEventId": "event_divorce",
+  "events": [
+    {
+      "id": "event_divorce",
+      "name": "退婚羞辱",
+      "type": "inciting",
+      "summary": "未婚妻当众退婚，主角尊严受创并立下三年之约",
+      "preconditions": [],
+      "effects": [
+        "lin_chen:名誉受损",
+        "lin_chen:三年之约成立"
+      ],
+      "triggers": ["event_mountain_departure"],
+      "stakes": "若失败将彻底失去社会地位",
+      "suggestedAct": 1,
+      "suggestedFunction": "inciting",
+      "povHint": "lin_chen"
+    }
+  ]
+}

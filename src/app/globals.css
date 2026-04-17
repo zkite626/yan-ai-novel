@@ -1,26 +1,149 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f5eee3;
+  --foreground: #1d2939;
+  --surface: #fffdfa;
+  --accent: #1b6f70;
+  --highlight: #f2a65a;
+  --theme-border: rgba(120, 113, 108, 0.2);
+  --theme-muted: #57534e;
+}
+
+html[data-theme="light"] {
+  --background: #f5eee3;
+  --foreground: #1d2939;
+  --surface: #fffdfa;
+  --accent: #1b6f70;
+  --highlight: #f2a65a;
+  --theme-border: rgba(120, 113, 108, 0.2);
+  --theme-muted: #57534e;
+}
+
+html[data-theme="dark"] {
+  --background: #09090b;
+  --foreground: #fafaf9;
+  --surface: #18181b;
+  --accent: #38bdf8;
+  --highlight: #fb923c;
+  --theme-border: rgba(255, 255, 255, 0.1);
+  --theme-muted: #a8a29e;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] {
+    --background: #09090b;
+    --foreground: #fafaf9;
+    --surface: #18181b;
+    --accent: #38bdf8;
+    --highlight: #fb923c;
+    --theme-border: rgba(255, 255, 255, 0.1);
+    --theme-muted: #a8a29e;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-theme-border: var(--theme-border);
+  --color-theme-muted: var(--theme-muted);
+  --font-sans: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-serif-cn: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.font-serif-cn {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+html[data-theme="dark"] body,
+html[data-theme="system"] body {
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] .dark\:bg-surface,
+html[data-theme="dark"] [class~="bg-white"],
+html[data-theme="dark"] [class*="bg-white/"],
+html[data-theme="dark"] [class*="bg-stone-50"] {
+  background-color: var(--surface) !important;
+}
+
+html[data-theme="dark"] [class*="border-stone-1"],
+html[data-theme="dark"] [class*="border-stone-2"],
+html[data-theme="dark"] [class*="border-stone-3"] {
+  border-color: var(--theme-border) !important;
+}
+
+html[data-theme="dark"] [class*="text-stone-9"],
+html[data-theme="dark"] [class*="text-stone-8"] {
+  color: var(--foreground) !important;
+}
+
+html[data-theme="dark"] [class*="text-stone-7"],
+html[data-theme="dark"] [class*="text-stone-6"],
+html[data-theme="dark"] [class*="text-stone-5"] {
+  color: var(--theme-muted) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] .dark\:bg-surface,
+  html[data-theme="system"] [class~="bg-white"],
+  html[data-theme="system"] [class*="bg-white/"],
+  html[data-theme="system"] [class*="bg-stone-50"] {
+    background-color: var(--surface) !important;
+  }
+
+  html[data-theme="system"] [class*="border-stone-1"],
+  html[data-theme="system"] [class*="border-stone-2"],
+  html[data-theme="system"] [class*="border-stone-3"],
+  html[data-theme="dark"] [class*="border-stone-3"] {
+    border-color: var(--theme-border) !important;
+  }
+
+  html[data-theme="system"] [class*="text-stone-9"],
+  html[data-theme="system"] [class*="text-stone-8"],
+  html[data-theme="dark"] [class*="text-stone-9"] {
+    color: var(--foreground) !important;
+  }
+
+  html[data-theme="system"] [class*="text-stone-7"],
+  html[data-theme="system"] [class*="text-stone-6"],
+  html[data-theme="system"] [class*="text-stone-5"],
+  html[data-theme="dark"] [class*="text-stone-5"] {
+    color: var(--theme-muted) !important;
+  }
+}
+
+html[data-theme="dark"] [class*="border-stone-9"],
+html[data-theme="dark"] [class*="border-stone-8"],
+html[data-theme="dark"] [class*="border-stone-7"],
+html[data-theme="dark"] [class*="border-stone-6"],
+html[data-theme="dark"] [class*="border-stone-5"] {
+  border-color: var(--theme-muted) !important;
+}
+
+html[data-theme="dark"] [class*="ring-stone-9"],
+html[data-theme="dark"] [class*="ring-stone-8"] {
+  --tw-ring-color: var(--theme-muted) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] [class*="border-stone-9"],
+  html[data-theme="system"] [class*="border-stone-8"],
+  html[data-theme="system"] [class*="border-stone-7"],
+  html[data-theme="system"] [class*="border-stone-6"],
+  html[data-theme="system"] [class*="border-stone-5"] {
+    border-color: var(--theme-muted) !important;
+  }
+  html[data-theme="system"] [class*="ring-stone-9"],
+  html[data-theme="system"] [class*="ring-stone-8"] {
+    --tw-ring-color: var(--theme-muted) !important;
+  }
 }

@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "world": {
+    "premise": "宗门与世家并存的玄幻世界，秩序由实力定义",
+    "theme": "尊严与代价",
+    "tone": "热血、压迫、逆袭",
+    "era": "乱世前夜",
+    "coreConflict": "底层修行者与资源垄断势力的冲突",
+    "taboos": ["禁止公开挑战城主法令"]
+  },
+  "locations": [
+    {
+      "id": "loc_arena",
+      "name": "林家演武场",
+      "description": "家族比试与公开裁决之地",
+      "atmosphere": "紧张、喧嚣、对立",
+      "dramaticPotential": "公开羞辱与翻盘",
+      "connections": ["loc_main_hall", "loc_gate"],
+      "faction": "lin_family"
+    }
+  ],
+  "factions": [
+    {
+      "id": "lin_family",
+      "name": "林家",
+      "description": "中等世家，近年式微",
+      "coreInterest": "守住家族地位",
+      "fear": "被强族吞并",
+      "resources": ["家族武场", "低阶矿脉"],
+      "relations": {
+        "mu_family": -30
+      }
+    }
+  ],
+  "world_rules": [
+    {
+      "id": "rule_realm",
+      "rule": "修炼境界不可跳阶突破",
+      "description": "炼体→聚气→元婴→化神，境界压制明显",
+      "consequence": "越级战斗通常失败",
+      "isHard": true
+    }
+  ]
+}
